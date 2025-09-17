@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Groupe La Famille</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #4a90e2;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    section {
+      padding: 40px 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #4a90e2;
+      margin-bottom: 30px;
+      text-transform: capitalize;
+    }
+
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      width: 220px;
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      max-width: 80px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      margin: 0;
+      font-weight: bold;
+      color: #333;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    a.project-link {
+      display: block;
+      text-align: center;
+      margin: 20px 0;
+      color: #4a90e2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a.project-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Bienvenue au Groupe La Famille</h1>
+  </header>
+
+  <!-- Lien direct vers le projet Espoir -->
+  <a href="{{ url_for('espoir') }}" class="project-link">
+    Voir le projet Espoir des Enfants Orphelins
+  </a>
+
+  <!-- Sections dynamiques -->
+  {% for section, items in sections.items() %}
+    <section>
+      <h2>{{ section }}</h2>
+      <div class="cards-container">
+        {% for logo, titre, endpoint in items %}
+          <div class="card" onclick="window.location='{{ url_for(endpoint) }}';">
+            <img src="{{ url_for('static', filename='images/' ~ logo) }}" alt="{{ titre }}">
+            <p>{{ titre }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+
+  <footer>
+    © 2025 Groupe La Famille – Tous droits réservés
+  </footer>
+
+</body>
+</html>
